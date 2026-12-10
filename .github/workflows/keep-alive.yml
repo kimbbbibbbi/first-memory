@@ -1,0 +1,37 @@
+# Supabase 무료 플랜은 7일 동안 활동이 없으면 일시 중지돼요. (2026-12-10에 실제로 멈췄어요)
+# 3일마다 함께 보기 목록을 1개만 불러와서 데이터베이스에 활동을 남겨요.
+#
+# - 누구나 부를 수 있는 get_feed만 불러요. 공유를 켠 기억 1개(본문·별명)만 돌아오고, 결과는 저장하지 않아요.
+# - 공개용 키(sb_publishable_…)만 써요. secret / service_role 키는 절대 넣지 않아요.
+# - --fail: 서버가 오류를 돌려주면 실패(빨간 X)로 표시돼요.
+# - GitHub는 저장소에 60일 동안 커밋이 없으면 이 예약 실행을 꺼요. 메일이 오면 Actions 탭에서 다시 켜 주세요.
+#
+# 필요한 GitHub Secrets (Settings > Secrets and variables > Actions):
+#   SUPABASE_URL              = .env.local의 NEXT_PUBLIC_SUPABASE_URL 값
+#   SUPABASE_PUBLISHABLE_KEY  = .env.local의 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY 값
+
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # 3일마다 한국 시간 오전 9시 (UTC 0시)
+    - cron: "0 0 */3 * *"
+  workflow_dispatch: # Actions 탭에서 직접 실행해 보기용
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Supabase (get_feed 1개)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 \
+            --retry 3 --retry-delay 20 --retry-all-errors \
+            -o /dev/null -w "응답 코드: %{http_code}\n" \
+            -X POST "$SUPABASE_URL/rest/v1/rpc/get_feed" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{"p_limit":1}'
