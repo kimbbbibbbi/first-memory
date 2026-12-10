@@ -50,6 +50,8 @@ Next.js 16은 예전 버전과 API가 다를 수 있으니, 코드를 쓰기 전
 - `npm run build` — 배포용 빌드 (오류 확인용으로도 사용)
 - `npm run lint` — 코드 검사
 
+Supabase 깨우기(2026-12-10): 무료 플랜은 7일 동안 활동이 없으면 멈춘다(실제로 멈춰서 대시보드에서 Restore). `.github/workflows/keep-alive.yml`이 3일마다 `get_feed`를 1개 불러 활동을 남긴다. GitHub Secrets `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`(공개용 키만). 저장소에 60일 동안 커밋이 없으면 GitHub가 예약 실행을 끄므로 메일이 오면 Actions 탭에서 다시 켠다.
+
 배포: GitHub `kimbbbibbbi/first-memory`의 main 브랜치에 올리면 Vercel이 자동으로 다시 배포한다. 주소는 https://first-memory-silk.vercel.app (2026-11-22). 환경변수 2개(Supabase 주소·공개용 키)를 Vercel에도 넣어 두었다.
 
 프로젝트 위치는 외장 디스크의 `/Volumes/EX/projects/first-memory`다 (2026-11-22에 `~/projects/first-memory`에서 옮김). 네이버 MYBOX(클라우드 동기화 폴더)에는 만들지 않는다. 외장 디스크가 연결돼 있어야 작업할 수 있다.
