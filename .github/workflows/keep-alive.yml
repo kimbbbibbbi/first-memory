@@ -14,8 +14,8 @@ name: Keep Supabase Alive
 
 on:
   schedule:
-    # 3일마다 한국 시간 오전 9시 (UTC 0시)
-    - cron: "0 0 */3 * *"
+    # 매일 한국 시간 오전 9시 (UTC 0시)
+    - cron: "0 0 * * *"
   workflow_dispatch: # Actions 탭에서 직접 실행해 보기용
 
 jobs:
